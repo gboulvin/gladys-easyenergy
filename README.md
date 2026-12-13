@@ -2,11 +2,11 @@
 
 Dynamic electricity and gas prices in the Netherlands (easyEnergy): hourly rates
 
-_Intégration easyEnergy pour Gladys Assistant._
+_Prix dynamiques de l'électricité et du gaz aux Pays-Bas (easyEnergy)._
 
 An external integration for [Gladys Assistant](https://gladysassistant.com), built with the official SDK [`@gladysassistant/integration-sdk`](https://github.com/GladysAssistant/integration-sdk-js) (`^0.16.1`), from the [official JavaScript template](https://github.com/GladysAssistant/integration-template-js).
 
-> Status: in development. Follow the progress in the [issues](https://github.com/gboulvin/gladys-easyenergy/issues).
+> Prices come from the public easyEnergy tariff API (cloud, no account). Follow the progress in the [issues](https://github.com/gboulvin/gladys-easyenergy/issues).
 
 ## Install
 

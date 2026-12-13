@@ -13,5 +13,16 @@ the notes of the version's GitHub Release.
 ### Added
 
 - First version of the easyEnergy integration, created from the Gladys JavaScript template.
+- Electricity device (current, next hour, daily average/min/max and feed-in prices in EUR/kWh) and gas device (EUR/m³), read from the public easyEnergy tariffs, with or without VAT.
+- Scene triggers: electricity price level changed, tomorrow's prices published.
+- Scene actions: refresh the prices, find the cheapest electricity hour.
+- Dashboard widget with the hourly price curve, current prices and cheapest hour.
+- "Test the connection" button, and manifest texts and documentation in English, French, German and Spanish.
+- Integration limited to the Netherlands (`countries: ["NL"]`), cloud transport only.
+
+### Changed
+
+- The template demo devices (weather station, plug, light, camera...) and their manifest entries, tests and documentation were removed.
+- `@gladysassistant/integration-sdk` is at its latest version (0.16.1).
 
 [Unreleased]: https://github.com/gboulvin/gladys-easyenergy/commits/main
