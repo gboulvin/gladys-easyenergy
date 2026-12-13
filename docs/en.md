@@ -1,6 +1,8 @@
 # easyEnergy
 
-Dynamic electricity and gas prices in the Netherlands (easyEnergy): hourly rates
+Dynamic electricity and gas prices in the Netherlands (easyEnergy): hourly rates.
+
+The integration reads the public easyEnergy tariffs (cloud, no account, no API key). It is meant for Dutch dynamic contracts.
 
 ## Installation
 
@@ -10,11 +12,34 @@ Dynamic electricity and gas prices in the Netherlands (easyEnergy): hourly rates
 
 ## Configuration
 
-Open the **Configuration** tab of the integration and fill in the requested fields. Each field is explained on the screen. Save: the integration connects and shows its status.
+Open the **Configuration** tab:
+
+- **Prices**: with or without the 21 % Dutch VAT (with by default).
+- **Refresh interval**: how often easyEnergy is queried (15 minutes by default, 5 minutes minimum).
+- **Test the connection**: queries easyEnergy and shows the current price.
 
 ## Usage
 
-The devices found by the integration show up in Gladys. You can add them to your dashboards and use them in your scenes.
+In the Discovery tab, add the two devices:
+
+- **easyEnergy electricity**: current, next hour, average, lowest and highest price of the day, and the feed-in (return) price, in EUR/kWh.
+- **easyEnergy gas**: current, next hour and average price of the day, in EUR/m³.
+
+Values are updated every minute from the tariffs fetched at your refresh interval, and kept in history so you can draw charts. Tomorrow's electricity prices are usually published in the middle of the afternoon.
+
+## Scenes and dashboards
+
+**Scene triggers**
+
+- _Electricity price level changed_: the current hour is cheap, normal or expensive compared to today's average (±10 %). Filter on the level; variables: `level`, `price`, `average_price`.
+- _Tomorrow's prices published_: variables `date`, `min_price`, `max_price`, `average_price`.
+
+**Scene actions**
+
+- _Refresh the prices_: queries easyEnergy now (electricity or gas); outputs `price`, `average_price`, `level`.
+- _Find the cheapest electricity hour_: today or tomorrow; outputs `hour` (HH:MM, Amsterdam time), `price`, `average_price`.
+
+**Widget**: _Energy prices_ shows the hourly curve of today and tomorrow, the current electricity and gas prices, the price level, the cheapest hour and a refresh button.
 
 ## Help
 
