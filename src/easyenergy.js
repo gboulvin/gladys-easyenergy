@@ -16,21 +16,29 @@ const FETCH_TIMEOUT_MS = 10_000;
 export const ENERGY = { ELECTRICITY: 'electricity', GAS: 'gas' };
 const ENDPOINTS = { electricity: 'getapxtariffs', gas: 'getlebatariffs' };
 
+// Date formatters hold native memory the GC does not see: build them once
+// and reuse them, instead of at every call.
+const ZONE_PARTS_FORMAT = new Intl.DateTimeFormat('en-US', {
+  timeZone: TIME_ZONE,
+  hourCycle: 'h23',
+  year: 'numeric',
+  month: 'numeric',
+  day: 'numeric',
+  hour: 'numeric',
+  minute: 'numeric',
+  second: 'numeric',
+});
+const CLOCK_FORMAT = new Intl.DateTimeFormat('en-GB', {
+  timeZone: TIME_ZONE,
+  hour: '2-digit',
+  minute: '2-digit',
+  hourCycle: 'h23',
+});
+
 // Offset (ms) of the Amsterdam clock from UTC at a given instant.
 function zoneOffsetMs(instant) {
   const parts = Object.fromEntries(
-    new Intl.DateTimeFormat('en-US', {
-      timeZone: TIME_ZONE,
-      hourCycle: 'h23',
-      year: 'numeric',
-      month: 'numeric',
-      day: 'numeric',
-      hour: 'numeric',
-      minute: 'numeric',
-      second: 'numeric',
-    })
-      .formatToParts(new Date(instant))
-      .map((p) => [p.type, Number(p.value)]),
+    ZONE_PARTS_FORMAT.formatToParts(new Date(instant)).map((p) => [p.type, Number(p.value)]),
   );
   const asUtc = Date.UTC(
     parts.year,
@@ -178,10 +186,5 @@ export function summarize(slots, now = Date.now()) {
 
 /** Local `HH:MM` (Amsterdam) of an instant. */
 export function clock(instant) {
-  return new Intl.DateTimeFormat('en-GB', {
-    timeZone: TIME_ZONE,
-    hour: '2-digit',
-    minute: '2-digit',
-    hourCycle: 'h23',
-  }).format(new Date(instant));
+  return CLOCK_FORMAT.format(new Date(instant));
 }
